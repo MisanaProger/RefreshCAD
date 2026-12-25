@@ -1,240 +1,45 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:dc="http://purl.org/dc/elements/1.1/"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  xmlns:cc="http://creativecommons.org/ns#"
-  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-  width="64px"
-  height="64px"
-  version="1.1">
-  <metadata>
-    <rdf:RDF>
-      <cc:Work rdf:about="">
-        <dc:format>image/svg+xml</dc:format>
-        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:creator>
-          <cc:Agent>
-            <dc:title>jrheinlaender</dc:title>
-          </cc:Agent>
-        </dc:creator>
-        <dc:title>PointPattern</dc:title>
-        <dc:date>2012-09-07</dc:date>
-        <dc:relation>https://www.freecad.org/wiki/index.php?title=Artwork</dc:relation>
-        <dc:publisher>
-          <cc:Agent>
-            <dc:title>FreeCAD</dc:title>
-          </cc:Agent>
-        </dc:publisher>
-        <dc:rights>
-          <cc:Agent>
-            <dc:title>FreeCAD LGPL2+</dc:title>
-          </cc:Agent>
-        </dc:rights>
-        <cc:license>https://www.gnu.org/copyleft/lesser.html</cc:license>
-        <dc:contributor>
-          <cc:Agent>
-            <dc:title>agryson</dc:title>
-          </cc:Agent>
-        </dc:contributor>
-      </cc:Work>
-    </rdf:RDF>
-  </metadata>
-  <defs>
-    <linearGradient
-      id="linearGradient2"
-      x1="16"
-      y1="41"
-      x2="16"
-      y2="49"
-      gradientUnits="userSpaceOnUse"
-      gradientTransform="translate(9,5)">
-      <stop
-        offset="0"
-        style="stop-color:#ef2929" />
-      <stop
-        offset="1"
-        style="stop-color:#a40000" />
-    </linearGradient>
-    <linearGradient
-      id="linearGradient3"
-      xlink:href="#linearGradient2"
-      x1="16"
-      y1="41"
-      x2="16"
-      y2="49"
-      gradientUnits="userSpaceOnUse"
-      gradientTransform="translate(9,5)" />
-    <linearGradient
-      id="linearGradient4"
-      xlink:href="#linearGradient2"
-      x1="16"
-      y1="41"
-      x2="16"
-      y2="49"
-      gradientUnits="userSpaceOnUse"
-      gradientTransform="translate(24,-25)" />
-    <linearGradient
-      id="linearGradient4219"
-      xlink:href="#linearGradient4141-2"
-      x1="33"
-      y1="24"
-      x2="56"
-      y2="56"
-      gradientUnits="userSpaceOnUse"
-      gradientTransform="translate(-1.1650395e-6)" />
-    <linearGradient id="linearGradient4141-2">
-      <stop
-        offset="0"
-        style="stop-color:#729fcf" />
-      <stop
-        offset="1"
-        style="stop-color:#3465a4" />
-    </linearGradient>
-    <linearGradient
-      id="linearGradient4061-9"
-      xlink:href="#linearGradient4055-3"
-      x1="10"
-      y1="59"
-      x2="9"
-      y2="54"
-      gradientUnits="userSpaceOnUse"
-      gradientTransform="translate(-1.1650395e-6)" />
-    <linearGradient id="linearGradient4055-3">
-      <stop
-        offset="0"
-        style="stop-color:#204a87" />
-      <stop
-        offset="1"
-        style="stop-color:#3465a4" />
-    </linearGradient>
-    <style>
-      .face {
-        fill-rule: evenodd;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-miterlimit: 4;
-      }
-      .yellow {
-        fill: #edd400;
-        stroke: #302b00;
-      }
-      .yellow-side {
-        fill: #c4a000;
-        stroke: #302b00;
-      }
-      .yellow-top {
-        fill: #fce94f;
-        stroke: #302b00;
-      }
-      .blue {
-        fill: #3465a4;
-        stroke: #0b1521;
-      }
-      .blue-side {
-        fill: #204a87;
-        stroke: #0b1521;
-      }
-      .blue-top {
-        fill: #729fcf;
-        stroke: #0b1521;
-      }
-      .outline {
-        fill-rule: evenodd;
-        stroke: #0b1521;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-miterlimit: 4;
-      }
-      .highlight {
-        fill: none;
-        stroke: #729fcf;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: miter;
-        stroke-miterlimit: 4;
-      }
-      .highlight-wide {
-        stroke-miterlimit: 7.9;
-      }
-      .point {
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-miterlimit: 1;
-      }
-      .point-fill {
-        stroke: #ef2929;
-      }
-      .point-outline {
-        fill: none;
-        stroke: #660000;
-      }
-    </style>
-  </defs>
-  <path
-    d="M 61,10.9 46.9,6.9 2.9,34.8 V 48.9 L 38,60.9 h 23 z"
-    class="outline"
-    fill="url(#linearGradient4219)" />
-  <path
-    d="M 59,12.2 46.9,9.3 5,36.1 V 48 L 38.5,59.1 H 58.8 Z"
-    class="highlight" />
-  <path
-    d="M 2.9,60.9 H 38 L 2.9,48.9 Z"
-    class="outline"
-    fill="url(#linearGradient4061-9)" />
-  <path
-    d="M 5,58.9 H 25.7 L 5,51.8 Z"
-    class="highlight highlight-wide" />
-  <path
-    d="m 3,28 10,3 v 10 l -10,-3 z"
-    class="face blue" />
-  <path
-    d="m 13,31 8,-5 v 10 l -8,5 z"
-    class="face blue-side" />
-  <path
-    d="m 12,23 9,3 -8,5 -10,-3 z"
-    class="face blue-top" />
-  <path
-    d="m 25.4,40.2 10,3 v 10 l -10,-3 z"
-    class="face yellow" />
-  <path
-    d="m 35.4,43.2 8,-5 v 10 l -8,5 z"
-    class="face yellow-side" />
-  <path
-    d="m 34.4,35.2 9,3 -8,5 -10,-3 z"
-    class="face yellow-top" />
-  <path
-    d="m 40.9,9.1 10,3 v 10 l -10,-3 z"
-    class="face yellow" />
-  <path
-    d="m 50.9,12.1 8,-5 v 10 l -8,5 z"
-    class="face yellow-side" />
-  <path
-    d="m 49.9,4.1 9,3 -8,5 -10,-3 z"
-    class="face yellow-top" />
-  <circle
-    cx="25"
-    cy="50"
-    r="3"
-    class="point point-fill"
-    fill="url(#linearGradient3)" />
-  <circle
-    cx="25"
-    cy="50"
-    r="5"
-    class="point point-outline" />
-  <circle
-    cx="40"
-    cy="20"
-    r="3"
-    class="point point-fill"
-    fill="url(#linearGradient4)" />
-  <circle
-    cx="40"
-    cy="20"
-    r="5"
-    class="point point-outline" />
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 18L21 18" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M14 11L14 25" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M5.24 13.64L14 18.7L14 26.06L5.24 21Z" fill="#b3bfc9"/>
+    <path d="M14 18.7L22.76 13.64L22.76 21L14 26.06Z" fill="#8896a3"/>
+    <path d="M14 8.58L22.76 13.64L14 18.7L5.24 13.64Z" fill="#dfe6eb"/>
+    <path d="M5.24 13.64L14 18.7L22.76 13.64" fill="none" stroke="#44515d" stroke-width="1.8"/>
+    <path d="M14 18.7L14 26.06" fill="none" stroke="#44515d" stroke-width="1.8"/>
+    <path d="M14 8.58L22.76 13.64L22.76 21L14 26.06L5.24 21L5.24 13.64Z" fill="none" stroke="#44515d" stroke-width="2.4"/>
+    <path d="M39 14L53 14" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M46 7L46 21" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M37.24 9.64L46 14.7L46 22.06L37.24 17Z" fill="#4a9cf3"/>
+    <path d="M46 14.7L54.76 9.64L54.76 17L46 22.06Z" fill="#1f74d1"/>
+    <path d="M46 4.58L54.76 9.64L46 14.7L37.24 9.64Z" fill="#9bcdff"/>
+    <path d="M37.24 9.64L46 14.7L54.76 9.64" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M46 14.7L46 22.06" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M46 4.58L54.76 9.64L54.76 17L46 22.06L37.24 17L37.24 9.64Z" fill="none" stroke="#0f4283" stroke-width="2.4"/>
+    <path d="M23 34L37 34" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M30 27L30 41" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M21.24 29.64L30 34.7L30 42.06L21.24 37Z" fill="#4a9cf3"/>
+    <path d="M30 34.7L38.76 29.64L38.76 37L30 42.06Z" fill="#1f74d1"/>
+    <path d="M30 24.58L38.76 29.64L30 34.7L21.24 29.64Z" fill="#9bcdff"/>
+    <path d="M21.24 29.64L30 34.7L38.76 29.64" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M30 34.7L30 42.06" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M30 24.58L38.76 29.64L38.76 37L30 42.06L21.24 37L21.24 29.64Z" fill="none" stroke="#0f4283" stroke-width="2.4"/>
+    <path d="M45 46L59 46" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M52 39L52 53" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M43.24 41.64L52 46.7L52 54.06L43.24 49Z" fill="#4a9cf3"/>
+    <path d="M52 46.7L60.76 41.64L60.76 49L52 54.06Z" fill="#1f74d1"/>
+    <path d="M52 36.58L60.76 41.64L52 46.7L43.24 41.64Z" fill="#9bcdff"/>
+    <path d="M43.24 41.64L52 46.7L60.76 41.64" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M52 46.7L52 54.06" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M52 36.58L60.76 41.64L60.76 49L52 54.06L43.24 49L43.24 41.64Z" fill="none" stroke="#0f4283" stroke-width="2.4"/>
+    <path d="M7 50L21 50" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M14 43L14 57" fill="none" stroke="#e39a00" stroke-width="2.6"/>
+    <path d="M5.24 45.64L14 50.7L14 58.06L5.24 53Z" fill="#4a9cf3"/>
+    <path d="M14 50.7L22.76 45.64L22.76 53L14 58.06Z" fill="#1f74d1"/>
+    <path d="M14 40.58L22.76 45.64L14 50.7L5.24 45.64Z" fill="#9bcdff"/>
+    <path d="M5.24 45.64L14 50.7L22.76 45.64" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M14 50.7L14 58.06" fill="none" stroke="#0f4283" stroke-width="1.8"/>
+    <path d="M14 40.58L22.76 45.64L22.76 53L14 58.06L5.24 53L5.24 45.64Z" fill="none" stroke="#0f4283" stroke-width="2.4"/>
+  </g>
 </svg>
