@@ -37,7 +37,7 @@ class SurfaceWorkbench(Gui.Workbench):
         App.getResourceDir(), "Mod", "Surface", "Resources", "icons", "Surface_Workbench.svg"
     )
     MenuText = "Surface"
-    ToolTip = "Surface workbench: Create and edit complex surfaces"
+    ToolTip = "Creates and edits complex surfaces"
 
     def Initialize(self):
         """Initialize the module."""

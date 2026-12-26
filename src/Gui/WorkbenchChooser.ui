@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>Gui::WorkbenchChooser</class>
- <widget class="QWidget" name="Gui::WorkbenchChooser">
+ <widget class="QDialog" name="Gui::WorkbenchChooser">
   <property name="geometry">
    <rect>
     <x>0</x>

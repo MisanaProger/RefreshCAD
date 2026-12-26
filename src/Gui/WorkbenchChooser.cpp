@@ -106,6 +106,7 @@ public:
         nameLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
         QFont font = nameLabel->font();
         font.setBold(true);
+        font.setPointSizeF(font.pointSizeF() * 1.2);  // NOLINT
         nameLabel->setFont(font);
 
         auto descriptionLabel = new QLabel(description, this);
@@ -165,13 +166,18 @@ public:
         pinButton->setAccessibleName(text);
     }
 
+    bool nameMatches(const QString& filter) const
+    {
+        return workbenchAction->text().contains(filter, Qt::CaseInsensitive);
+    }
+
     bool matches(const QString& filter) const
     {
         if (filter.isEmpty()) {
             return enabled;
         }
 
-        return workbenchAction->text().contains(filter, Qt::CaseInsensitive)
+        return nameMatches(filter)
             || workbenchAction->toolTip().contains(filter, Qt::CaseInsensitive);
     }
 
@@ -189,7 +195,7 @@ public:
 private:
     static constexpr int iconExtent = 48;
     static constexpr int descriptionLines = 2;
-    static constexpr int minimumCharacters = 36;
+    static constexpr int minimumCharacters = 44;
 
     QAction* workbenchAction;
     bool enabled;
@@ -220,6 +226,13 @@ public:
     WorkbenchTile* firstTile() const
     {
         return tiles.isEmpty() ? nullptr : tiles.first();
+    }
+
+    QSize minimumSizeHint() const override
+    {
+        // The current number of columns must not keep the grid from getting narrower
+        const int tileWidth = tiles.isEmpty() ? 0 : tiles.first()->minimumSizeHint().width();
+        return {tileWidth, QWidget::minimumSizeHint().height()};
     }
 
 protected:
@@ -284,15 +297,15 @@ void WorkbenchChooser::open(WorkbenchGroup* group)
 }
 
 WorkbenchChooser::WorkbenchChooser(WorkbenchGroup* group, QWidget* mainWindow)
-    : QWidget(mainWindow, Qt::SubWindow)  // Qt keeps the Tab key inside of a sub-window
+    : QDialog(mainWindow, Qt::SubWindow)  // Qt keeps the Tab key inside of a sub-window
     , ui(std::make_unique<Ui_WorkbenchChooser>())
     , pinnedGrid(new WorkbenchTileGrid(this))
     , otherGrid(new WorkbenchTileGrid(this))
     , previousFocus(QApplication::focusWidget())
 {
+    setObjectName(QStringLiteral("WorkbenchChooser"));
     setAttribute(Qt::WA_DeleteOnClose);
     setAttribute(Qt::WA_NoMousePropagation);
-    setAttribute(Qt::WA_StyledBackground);
     setAutoFillBackground(true);
     // An ignored event would open the toolbar menu of the main window
     setContextMenuPolicy(Qt::PreventContextMenu);
@@ -300,11 +313,18 @@ WorkbenchChooser::WorkbenchChooser(WorkbenchGroup* group, QWidget* mainWindow)
     ui->setupUi(this);
     ui->pinnedLayout->addWidget(pinnedGrid);
     ui->otherLayout->addWidget(otherGrid);
+    // Show the background of the chooser instead
+    ui->scrollArea->viewport()->setAutoFillBackground(false);
+    ui->contents->setAutoFillBackground(false);
 
     QFont font = ui->titleLabel->font();
     font.setPointSizeF(font.pointSizeF() * 1.6);  // NOLINT
     font.setBold(true);
     ui->titleLabel->setFont(font);
+    font = ui->pinnedLabel->font();
+    font.setBold(true);
+    ui->pinnedLabel->setFont(font);
+    ui->otherLabel->setFont(font);
 
     createTiles(group->getEnabledWbActions(), true);
     createTiles(group->getDisabledWbActions(), false);
@@ -320,7 +340,7 @@ WorkbenchChooser::WorkbenchChooser(WorkbenchGroup* group, QWidget* mainWindow)
     connect(ui->preferencesButton, &QPushButton::clicked, this, &WorkbenchChooser::openPreferences);
     connect(ui->closeButton, &QPushButton::clicked, this, &WorkbenchChooser::dismiss);
     // A script or macro can switch the workbench as well
-    connect(getMainWindow(), &MainWindow::workbenchActivated, this, &QWidget::close);
+    connect(getMainWindow(), &MainWindow::workbenchActivated, this, &QDialog::close);
 
     mainWindow->installEventFilter(this);
     setGeometry(mainWindow->rect());
@@ -369,11 +389,28 @@ void WorkbenchChooser::arrangeTiles()
         return pinnedNames.indexOf(tile->workbenchName());
     });
 
+    const bool isSearching = !filter.isEmpty();
+    if (isSearching) {
+        // A single list with the best matches first, which is also what the Enter key picks from
+        otherTiles = pinnedTiles + otherTiles;
+        pinnedTiles.clear();
+        std::ranges::stable_partition(otherTiles, [&filter](const WorkbenchTile* tile) {
+            return tile->nameMatches(filter);
+        });
+    }
+
     pinnedGrid->setTiles(pinnedTiles);
     otherGrid->setTiles(otherTiles);
     ui->pinnedLabel->setVisible(!pinnedTiles.isEmpty());
-    ui->otherLabel->setVisible(!otherTiles.isEmpty());
+    ui->otherLabel->setVisible(!isSearching && !otherTiles.isEmpty());
     ui->emptyLabel->setVisible(pinnedTiles.isEmpty() && otherTiles.isEmpty());
+
+    QWidget* previous = ui->searchEdit;
+    for (auto tile : pinnedTiles + otherTiles) {
+        setTabOrder(previous, tile);
+        setTabOrder(tile, tile->pin());
+        previous = tile->pin();
+    }
 }
 
 void WorkbenchChooser::activateFirstMatch()
@@ -436,7 +473,7 @@ bool WorkbenchChooser::event(QEvent* event)
         return true;
     }
 
-    return QWidget::event(event);
+    return QDialog::event(event);
 }
 
 bool WorkbenchChooser::eventFilter(QObject* watched, QEvent* event)
@@ -445,7 +482,7 @@ bool WorkbenchChooser::eventFilter(QObject* watched, QEvent* event)
         setGeometry(parentWidget()->rect());
     }
 
-    return QWidget::eventFilter(watched, event);
+    return QDialog::eventFilter(watched, event);
 }
 
 void WorkbenchChooser::keyPressEvent(QKeyEvent* event)

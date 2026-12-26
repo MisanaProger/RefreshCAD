@@ -475,7 +475,6 @@ WorkbenchChooserButton::WorkbenchChooserButton(WorkbenchGroup* aGroup, QWidget* 
     , wbActionGroup(aGroup)
 {
     setObjectName(QStringLiteral("WorkbenchChooserButton"));
-    setAutoRaise(true);
     setToolTip(aGroup->toolTip());
     setStatusTip(aGroup->action()->statusTip());
     setWhatsThis(aGroup->action()->whatsThis());

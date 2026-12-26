@@ -243,7 +243,7 @@ class WorkbenchChooserTestCase(unittest.TestCase):
             self.params.RemString("Pinned")
 
     def findChooser(self):
-        return self.mainWindow.findChild(QtWidgets.QWidget, "Gui::WorkbenchChooser")
+        return self.mainWindow.findChild(QtWidgets.QWidget, "WorkbenchChooser")
 
     def closeChooser(self):
         if self.findChooser():
@@ -302,6 +302,15 @@ class WorkbenchChooserTestCase(unittest.TestCase):
         self.search("no such workbench")
         self.assertFalse(self.visibleTiles())
         self.assertTrue(self.chooser.findChild(QtWidgets.QLabel, "emptyLabel").isVisible())
+
+    def testSearchPrefersNames(self):
+        # The description of Part Design mentions sketches, and it is pinned by default
+        self.search("sketch")
+        searchEdit = self.chooser.findChild(QtWidgets.QLineEdit, "searchEdit")
+        self.assertIn("Part Design", self.visibleTiles())
+        self.pressKey(searchEdit, QtCore.Qt.Key_Return)
+
+        self.assertEqual(FreeCADGui.activeWorkbench().name(), "SketcherWorkbench")
 
     def testPinIsSaved(self):
         self.params.SetString("Pinned", "PartWorkbench")

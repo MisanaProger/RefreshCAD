@@ -23,9 +23,9 @@
 
 #include <memory>
 
+#include <QDialog>
 #include <QList>
 #include <QPointer>
-#include <QWidget>
 
 #include <FCGlobal.h>
 
@@ -44,10 +44,11 @@ class WorkbenchTileGrid;
  * Pinned workbenches are shown first, the other enabled ones below them. Workbenches that are
  * disabled in the preferences only show up in search results.
  *
- * The chooser is a child of the main window that deletes itself when it is closed. While it is
- * shown it keeps the keyboard focus and shortcuts of the main window don't trigger.
+ * The chooser is embedded in the main window and deletes itself when it is closed. While it is
+ * shown it keeps the keyboard focus and shortcuts of the main window don't trigger. It is a dialog
+ * so that the style sheets of all themes give it a matching background.
  */
-class GuiExport WorkbenchChooser: public QWidget
+class GuiExport WorkbenchChooser: public QDialog
 {
     Q_OBJECT
 
