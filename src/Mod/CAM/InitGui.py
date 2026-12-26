@@ -62,7 +62,7 @@ class CAMWorkbench(Workbench):
     def __init__(self):
         self.__class__.Icon = FreeCAD.getResourceDir() + "Mod/CAM/Resources/icons/CAMWorkbench.svg"
         self.__class__.MenuText = "CAM"
-        self.__class__.ToolTip = "CAM workbench"
+        self.__class__.ToolTip = "Generates toolpaths and G-code for CNC machines"
 
     def Initialize(self):
         global PathCommandGroup

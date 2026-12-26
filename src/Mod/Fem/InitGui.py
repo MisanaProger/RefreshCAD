@@ -63,7 +63,7 @@ class FemWorkbench(Workbench):
     def __init__(self):
         self.__class__.Icon = FreeCAD.getResourceDir() + "Mod/Fem/Resources/icons/FemWorkbench.svg"
         self.__class__.MenuText = "FEM"
-        self.__class__.ToolTip = "FEM workbench"
+        self.__class__.ToolTip = "Runs finite element analyses of models"
 
     def Initialize(self):
         # load the module

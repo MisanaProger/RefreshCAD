@@ -687,17 +687,17 @@ QAction* WorkbenchGroup::getOrCreateAction(const QString& wbName)
 void WorkbenchGroup::addTo(QWidget* widget)
 {
     if (widget->inherits("QToolBar")) {
-        ParameterGrp::handle hGrp;
-        hGrp = App::GetApplication().GetParameterGroupByPath(
-            "User parameter:BaseApp/Preferences/Workbenches"
-        );
-
-        QWidget* workbenchSelectorWidget;
-        if (hGrp->GetInt("WorkbenchSelectorType", 0) == 0) {
-            workbenchSelectorWidget = new WorkbenchComboBox(this, widget);
-        }
-        else {
-            workbenchSelectorWidget = new WorkbenchTabWidget(this, widget);
+        QWidget* workbenchSelectorWidget {};
+        switch (workbenchSelectorType()) {
+            case WorkbenchSelectorType::ComboBox:
+                workbenchSelectorWidget = new WorkbenchComboBox(this, widget);
+                break;
+            case WorkbenchSelectorType::TabBar:
+                workbenchSelectorWidget = new WorkbenchTabWidget(this, widget);
+                break;
+            default:
+                workbenchSelectorWidget = new WorkbenchChooserButton(this, widget);
+                break;
         }
 
         static_cast<QToolBar*>(widget)->addWidget(workbenchSelectorWidget);

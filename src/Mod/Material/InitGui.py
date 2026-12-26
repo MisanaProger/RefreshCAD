@@ -35,7 +35,7 @@ class MaterialWorkbench(Gui.Workbench):
                                            "Resources", "icons",
                                            "MaterialWorkbench.svg")
         self.__class__.MenuText = "Material"
-        self.__class__.ToolTip = "Material workbench"
+        self.__class__.ToolTip = "Manages materials and their properties"
 
     def Initialize(self):
         # load the module

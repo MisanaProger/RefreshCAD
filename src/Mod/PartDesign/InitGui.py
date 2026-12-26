@@ -38,7 +38,7 @@ class PartDesignWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/PartDesign/Resources/icons/PartDesignWorkbench.svg"
         )
         self.__class__.MenuText = "Part Design"
-        self.__class__.ToolTip = "Part Design workbench"
+        self.__class__.ToolTip = "Models a part step by step from sketches"
 
     def Initialize(self):
         # load the module

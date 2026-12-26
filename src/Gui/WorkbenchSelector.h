@@ -44,6 +44,16 @@ enum class WorkbenchItemStyle
     TextOnly = 2
 };
 
+enum class WorkbenchSelectorType
+{
+    ComboBox = 0,
+    TabBar = 1,
+    FullWindow = 2
+};
+
+/// Returns the kind of workbench selector set in the preferences.
+GuiExport WorkbenchSelectorType workbenchSelectorType();
+
 class GuiExport WorkbenchComboBox: public QComboBox
 {
 Q_OBJECT  // NOLINT
@@ -202,6 +212,21 @@ private:
 
     std::map<QAction*, int> actionToTabIndex;
     std::map<int, QAction*> tabIndexToAction;
+};
+
+
+/// Shows the current workbench and opens the WorkbenchChooser when clicked.
+class GuiExport WorkbenchChooserButton: public QToolButton
+{
+    Q_OBJECT
+
+public:
+    explicit WorkbenchChooserButton(WorkbenchGroup* aGroup, QWidget* parent = nullptr);
+
+private:
+    void showWorkbench(const QString& name);
+
+    WorkbenchGroup* wbActionGroup;
 };
 
 

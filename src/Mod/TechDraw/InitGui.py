@@ -39,7 +39,7 @@ class TechDrawWorkbench(Workbench):
             + "Mod/TechDraw/Resources/icons/preferences-techdraw.svg"
         )
         self.__class__.MenuText = "TechDraw"
-        self.__class__.ToolTip = "Technical Drawing workbench"
+        self.__class__.ToolTip = "Creates technical drawings from models"
 
     def Initialize(self):
         # load the module

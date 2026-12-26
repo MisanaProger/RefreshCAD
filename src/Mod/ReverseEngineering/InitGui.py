@@ -39,7 +39,7 @@ class ReverseEngineeringWorkbench(Workbench):
             + "Mod/ReverseEngineering/Resources/icons/ReverseEngineeringWorkbench.svg"
         )
         self.__class__.MenuText = "Reverse Engineering"
-        self.__class__.ToolTip = "Reverse Engineering workbench"
+        self.__class__.ToolTip = "Reconstructs surfaces from point clouds and meshes"
 
     def Initialize(self):
         # load the module

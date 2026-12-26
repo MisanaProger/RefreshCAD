@@ -35,7 +35,7 @@ class SpreadsheetWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/Spreadsheet/Resources/icons/SpreadsheetWorkbench.svg"
         )
         self.__class__.MenuText = "Spreadsheet"
-        self.__class__.ToolTip = "Spreadsheet workbench"
+        self.__class__.ToolTip = "Stores parameters and calculations in tables"
 
     def Initialize(self):
         # load the module

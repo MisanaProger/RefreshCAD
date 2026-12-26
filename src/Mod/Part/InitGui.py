@@ -37,7 +37,7 @@ class PartWorkbench(Gui.Workbench):
             App.getResourceDir(), "Mod", "Part", "Resources", "icons", "PartWorkbench.svg"
         )
         self.__class__.MenuText = "Part"
-        self.__class__.ToolTip = "Part workbench"
+        self.__class__.ToolTip = "Creates solids from primitives and Boolean operations"
 
     def Initialize(self):
         # load the module

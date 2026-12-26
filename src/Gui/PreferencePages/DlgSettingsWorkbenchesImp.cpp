@@ -30,6 +30,7 @@
 #include <Gui/Application.h>
 #include <Gui/Workbench.h>
 #include <Gui/WorkbenchManager.h>
+#include <Gui/WorkbenchSelector.h>
 
 #include "DlgSettingsWorkbenchesImp.h"
 #include "ui_DlgSettingsWorkbenches.h"
@@ -403,8 +404,9 @@ void DlgSettingsWorkbenchesImp::resetSettingsToDefaults()
     );
     hGrp->RemoveASCII("Ordered");
     hGrp->RemoveASCII("Disabled");
-    hGrp->RemoveASCII("WorkbenchSelectorType");
-    hGrp->RemoveASCII("WorkbenchSelectorItem");
+    hGrp->RemoveASCII("Pinned");
+    hGrp->RemoveInt("WorkbenchSelectorType");
+    hGrp->RemoveInt("WorkbenchSelectorItem");
 
     hGrp = App::GetApplication().GetParameterGroupByPath("User parameter:BaseApp/Preferences/General");
     hGrp->RemoveASCII("BackgroundAutoloadModules");
@@ -561,7 +563,7 @@ void DlgSettingsWorkbenchesImp::saveWorkbenchSelector()
     hGrp = App::GetApplication().GetParameterGroupByPath(
         "User parameter:BaseApp/Preferences/Workbenches"
     );
-    int prevIndex = hGrp->GetInt("WorkbenchSelectorType", 0);
+    int prevIndex = static_cast<int>(workbenchSelectorType());
     int index = ui->WorkbenchSelectorType->currentIndex();
     if (prevIndex != index) {
         hGrp->SetInt("WorkbenchSelectorType", index);
@@ -584,10 +586,11 @@ void DlgSettingsWorkbenchesImp::loadWorkbenchSelector()
     hGrp = App::GetApplication().GetParameterGroupByPath(
         "User parameter:BaseApp/Preferences/Workbenches"
     );
-    int widgetTypeIndex = hGrp->GetInt("WorkbenchSelectorType", 0);
+    int widgetTypeIndex = static_cast<int>(workbenchSelectorType());
     ui->WorkbenchSelectorType->clear();
     ui->WorkbenchSelectorType->addItem(tr("ComboBox"));
     ui->WorkbenchSelectorType->addItem(tr("TabBar"));
+    ui->WorkbenchSelectorType->addItem(tr("Full window"));
     ui->WorkbenchSelectorType->setCurrentIndex(widgetTypeIndex);
 
     // workbench selector items style
@@ -603,6 +606,7 @@ void DlgSettingsWorkbenchesImp::translateWorkbenchSelector()
 {
     ui->WorkbenchSelectorType->setItemText(0, tr("ComboBox"));
     ui->WorkbenchSelectorType->setItemText(1, tr("TabBar"));
+    ui->WorkbenchSelectorType->setItemText(2, tr("Full window"));
 
     ui->WorkbenchSelectorItem->setItemText(0, tr("Icon and text"));
     ui->WorkbenchSelectorItem->setItemText(1, tr("Icon"));

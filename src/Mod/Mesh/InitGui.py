@@ -39,7 +39,7 @@ class MeshWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/Mesh/Resources/icons/MeshWorkbench.svg"
         )
         self.__class__.MenuText = "Mesh"
-        self.__class__.ToolTip = "Mesh workbench"
+        self.__class__.ToolTip = "Edits, analyzes, and repairs polygon meshes"
 
     def Initialize(self):
         import Mesh

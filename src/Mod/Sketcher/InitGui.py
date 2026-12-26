@@ -34,7 +34,7 @@ class SketcherWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/Sketcher/Resources/icons/SketcherWorkbench.svg"
         )
         self.__class__.MenuText = "Sketcher"
-        self.__class__.ToolTip = "Sketcher workbench"
+        self.__class__.ToolTip = "Draws constrained 2D sketches"
 
     def Initialize(self):
         # load the module

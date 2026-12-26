@@ -27,7 +27,7 @@ import FreeCAD, FreeCADGui, os, unittest
 import tempfile
 import importlib.util
 
-from PySide import QtWidgets, QtCore
+from PySide import QtWidgets, QtCore, QtGui
 from PySide.QtWidgets import QApplication
 
 
@@ -215,3 +215,101 @@ class TestNavigationStyle(unittest.TestCase):
 
     def tearDown(self):
         FreeCAD.closeDocument("CreateTest")
+
+
+class WorkbenchChooserTestCase(unittest.TestCase):
+    """Tests the workbench selector that covers the whole main window"""
+
+    def setUp(self):
+        self.mainWindow = FreeCADGui.getMainWindow()
+        self.button = self.mainWindow.findChild(QtWidgets.QToolButton, "WorkbenchChooserButton")
+        if self.button is None:
+            self.skipTest("Another type of workbench selector is set in the preferences")
+
+        self.params = FreeCAD.ParamGet("User parameter:BaseApp/Preferences/Workbenches")
+        self.addCleanup(self.restorePinned, self.params.GetString("Pinned"))
+
+        self.addCleanup(FreeCADGui.activateWorkbench, FreeCADGui.activeWorkbench().name())
+        FreeCADGui.activateWorkbench("NoneWorkbench")
+
+        self.button.click()
+        self.chooser = self.findChooser()
+        self.addCleanup(self.closeChooser)
+
+    def restorePinned(self, value):
+        if value:
+            self.params.SetString("Pinned", value)
+        else:
+            self.params.RemString("Pinned")
+
+    def findChooser(self):
+        return self.mainWindow.findChild(QtWidgets.QWidget, "Gui::WorkbenchChooser")
+
+    def closeChooser(self):
+        if self.findChooser():
+            self.findChooser().close()
+        QApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+
+    def search(self, text):
+        self.chooser.findChild(QtWidgets.QLineEdit, "searchEdit").setText(text)
+
+    def findTestTile(self):
+        # The workbench is disabled by default and only listed when searching for it
+        self.search("Test Framework")
+        return self.visibleTiles()["Test Framework"]
+
+    def visibleTiles(self):
+        return {
+            tile.accessibleName(): tile
+            for tile in self.chooser.findChildren(QtWidgets.QPushButton, "WorkbenchTile")
+            if tile.isVisible()
+        }
+
+    def pressKey(self, widget, key):
+        event = QtGui.QKeyEvent(QtCore.QEvent.KeyPress, key, QtCore.Qt.NoModifier)
+        QApplication.sendEvent(widget, event)
+
+    def testCoversMainWindow(self):
+        self.assertEqual(self.chooser.geometry(), self.mainWindow.rect())
+
+    def testActivatesClickedWorkbench(self):
+        self.findTestTile().click()
+
+        self.assertEqual(FreeCADGui.activeWorkbench().name(), "TestWorkbench")
+        self.assertEqual(self.button.text(), "Test Framework")
+        self.closeChooser()
+        self.assertIsNone(self.findChooser())
+
+    def testEscapeKeepsWorkbench(self):
+        self.pressKey(self.findTestTile(), QtCore.Qt.Key_Escape)
+
+        self.assertFalse(self.chooser.isVisible())
+        self.assertEqual(FreeCADGui.activeWorkbench().name(), "NoneWorkbench")
+
+    def testBlocksShortcutsOfMainWindow(self):
+        event = QtGui.QKeyEvent(
+            QtCore.QEvent.ShortcutOverride, QtCore.Qt.Key_Delete, QtCore.Qt.NoModifier
+        )
+        event.ignore()
+        QApplication.sendEvent(self.findTestTile(), event)
+
+        self.assertTrue(event.isAccepted())
+
+    def testSearch(self):
+        self.search("test fram")
+        self.assertEqual(list(self.visibleTiles()), ["Test Framework"])
+
+        self.search("no such workbench")
+        self.assertFalse(self.visibleTiles())
+        self.assertTrue(self.chooser.findChild(QtWidgets.QLabel, "emptyLabel").isVisible())
+
+    def testPinIsSaved(self):
+        self.params.SetString("Pinned", "PartWorkbench")
+        tile = self.findTestTile()
+        pin = tile.findChild(QtWidgets.QToolButton)
+
+        pin.click()
+        self.assertEqual(self.params.GetString("Pinned"), "PartWorkbench,TestWorkbench")
+
+        pin.click()
+        self.assertEqual(self.params.GetString("Pinned"), "PartWorkbench")

@@ -816,6 +816,7 @@ SET(Task_View_SRCS
     TaskView/TaskEditControl.cpp
     TaskView/TaskEditControl.h
     TaskView/TaskEditControl.ui
+    WorkbenchChooser.ui
     TaskView/TaskView.cpp
     TaskView/TaskView.h
     TaskView/TaskDialog.cpp
@@ -1136,6 +1137,7 @@ SET(Widget_CPP_SRCS
     WidgetFactory.cpp
     Widgets.cpp
     Window.cpp
+    WorkbenchChooser.cpp
     WorkbenchSelector.cpp
     ElideLabel.cpp
     ElideCheckBox.cpp
@@ -1169,6 +1171,7 @@ SET(Widget_HPP_SRCS
     WidgetFactory.h
     Widgets.h
     Window.h
+    WorkbenchChooser.h
     WorkbenchSelector.h
     ElideLabel.h
     ElideCheckBox.h

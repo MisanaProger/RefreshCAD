@@ -39,7 +39,7 @@ class RobotWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/Robot/Resources/icons/RobotWorkbench.svg"
         )
         self.__class__.MenuText = "Robot"
-        self.__class__.ToolTip = "Robot workbench"
+        self.__class__.ToolTip = "Simulates robot trajectories"
 
     def Initialize(self):
         # load the module

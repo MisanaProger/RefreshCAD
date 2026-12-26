@@ -34,7 +34,7 @@ class InspectionWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/Inspection/Resources/icons/InspectionWorkbench.svg"
         )
         self.__class__.MenuText = "Inspection"
-        self.__class__.ToolTip = "Inspection workbench"
+        self.__class__.ToolTip = "Compares scanned geometry with the nominal model"
 
     def Initialize(self):
         # load the module

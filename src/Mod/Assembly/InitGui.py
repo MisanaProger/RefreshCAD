@@ -49,7 +49,7 @@ class AssemblyWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/Assembly/Resources/icons/AssemblyWorkbench.svg"
         )
         self.__class__.MenuText = "Assembly"
-        self.__class__.ToolTip = "Assembly workbench"
+        self.__class__.ToolTip = "Assembles parts and defines the joints between them"
 
     def Initialize(self):
         global AssemblyCommandGroup

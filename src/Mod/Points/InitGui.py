@@ -38,7 +38,7 @@ class PointsWorkbench(Workbench):
             FreeCAD.getResourceDir() + "Mod/Points/Resources/icons/PointsWorkbench.svg"
         )
         self.__class__.MenuText = "Points"
-        self.__class__.ToolTip = "Points workbench"
+        self.__class__.ToolTip = "Imports and processes point clouds"
 
     def Initialize(self):
         # load the module

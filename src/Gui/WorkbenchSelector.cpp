@@ -37,11 +37,23 @@
 #include "Command.h"
 #include "Dialogs/DlgPreferencesImp.h"
 #include "MainWindow.h"
+#include "WorkbenchChooser.h"
+#include "WorkbenchManager.h"
 #include "WorkbenchSelector.h"
 #include "ToolBarAreaWidget.h"
 
 
 using namespace Gui;
+
+WorkbenchSelectorType Gui::workbenchSelectorType()
+{
+    ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(
+        "User parameter:BaseApp/Preferences/Workbenches"
+    );
+    return static_cast<WorkbenchSelectorType>(
+        hGrp->GetInt("WorkbenchSelectorType", static_cast<int>(WorkbenchSelectorType::FullWindow))
+    );
+}
 
 WorkbenchComboBox::WorkbenchComboBox(WorkbenchGroup* aGroup, QWidget* parent)
     : QComboBox(parent)
@@ -456,6 +468,59 @@ void WorkbenchComboBox::setVisible(bool visible)
         return;
     }
     QComboBox::setVisible(visible);
+}
+
+WorkbenchChooserButton::WorkbenchChooserButton(WorkbenchGroup* aGroup, QWidget* parent)
+    : QToolButton(parent)
+    , wbActionGroup(aGroup)
+{
+    setObjectName(QStringLiteral("WorkbenchChooserButton"));
+    setAutoRaise(true);
+    setToolTip(aGroup->toolTip());
+    setStatusTip(aGroup->action()->statusTip());
+    setWhatsThis(aGroup->action()->whatsThis());
+
+    if (auto toolBar = qobject_cast<QToolBar*>(parent)) {
+        setIconSize(toolBar->iconSize());
+        connect(toolBar, &QToolBar::iconSizeChanged, this, &QToolButton::setIconSize);
+    }
+
+    auto showActiveWorkbench = [this]() {
+        showWorkbench(QString::fromStdString(WorkbenchManager::instance()->activeName()));
+    };
+    showActiveWorkbench();
+
+    connect(aGroup, &WorkbenchGroup::workbenchListRefreshed, this, showActiveWorkbench);
+    connect(getMainWindow(), &MainWindow::workbenchActivated, this, &WorkbenchChooserButton::showWorkbench);
+    connect(this, &QToolButton::clicked, aGroup, [aGroup]() { WorkbenchChooser::open(aGroup); });
+}
+
+void WorkbenchChooserButton::showWorkbench(const QString& name)
+{
+    ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(
+        "User parameter:BaseApp/Preferences/Workbenches"
+    );
+    auto itemStyle = static_cast<WorkbenchItemStyle>(hGrp->GetInt("WorkbenchSelectorItem", 0));
+
+    setText(tr("Workbenches"));
+    setIcon({});
+    for (QAction* action : wbActionGroup->actions()) {
+        if (action->objectName() == name) {
+            setText(action->text());
+            setIcon(action->icon());
+            break;
+        }
+    }
+
+    if (icon().isNull() || itemStyle == WorkbenchItemStyle::TextOnly) {
+        setToolButtonStyle(Qt::ToolButtonTextOnly);
+    }
+    else if (itemStyle == WorkbenchItemStyle::IconOnly) {
+        setToolButtonStyle(Qt::ToolButtonIconOnly);
+    }
+    else {
+        setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    }
 }
 
 #include "moc_WorkbenchSelector.cpp"

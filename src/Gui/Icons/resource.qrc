@@ -291,6 +291,8 @@
         <file>Warning.svg</file>
         <file>WhatsThis.svg</file>
         <file>window-new.svg</file>
+        <file>workbench-pin.svg</file>
+        <file>workbench-pinned.svg</file>
         <file>zoom-all.svg</file>
         <file>zoom-border-cross.svg</file>
         <file>zoom-border.svg</file>
